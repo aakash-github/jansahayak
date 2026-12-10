@@ -141,3 +141,12 @@
 .test .what .mini .c { color: var(--dim); } .test .what .mini .k { color: #8ec5ff; } .test .what .mini .s { color: #7ee0b0; } .test .what .mini .n { color: #ffd479; }
 .test .stat-line { position: absolute; left: 24px; right: 24px; bottom: 16px; font: 600 14px var(--mono); color: var(--dim); display: flex; gap: 14px; white-space: nowrap; }
 .test .big { font: 800 40px var(--mono); white-space: nowrap; }
+
+/* the moment cards before a tap / a repeat question: a gentle focus so the room looks at the phone */
+.idle .cue { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 30px 46px; border-radius: 22px;
+  background: var(--saffron-bg); border: 1px solid rgba(255,138,61,.45); animation: cuein .7s var(--ease) both, cueglow 2.4s ease-in-out .7s infinite; }
+.idle .cue .big { font-size: 64px; }
+.idle .cue-t { font-size: 32px; font-weight: 650; color: var(--text); line-height: 1.3; }
+.idle .cue-t em { font-style: normal; color: var(--saffron2); }
+@keyframes cuein { from { opacity: 0; transform: scale(.94); } }
+@keyframes cueglow { 50% { box-shadow: 0 0 40px rgba(255,138,61,.22); } }

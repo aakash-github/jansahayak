@@ -284,6 +284,10 @@
       return RENDER[k](fast, g, phase);
     },
     restore(key, k, phase) { restore(key, ORDER.indexOf(k)); const g = ++gen; return RENDER[k](true, g, phase); },
+    focus(k, fast) {      // switch the detail view on the same request; finish the spine first if its walk was cut short
+      const g = ++gen;
+      ORDER.forEach(o => { const n = $('#n-' + o); if (n && !/done|active|skip/.test(n.className)) { if (!X.used[o]) markNode(o, 'skip'); else { markNode(o, 'done'); addSeg(o); } } });
+      $$('#spine .node').forEach(n => n.classList.remove('active')); $('#n-' + k)?.classList.add('active'); return RENDER[k](fast, g); },
     reply(fast) { if (!X) return; $$('#spine .node.active').forEach(a => { a.classList.remove('active'); a.classList.add('done'); }); $('#spine-fill').style.height = (6 * GAP + 26) + 'px'; replyView(fast); },
     async quick(key, focus, fast) {
       load(key); stats(); const g = gen;
@@ -306,9 +310,10 @@
   // ---------------------------------------------------------------- slide: inside one request
   const FARMER = TURN.farmer.msg;
   const ASTEPS = { 1: [{ cmd: 'type', text: FARMER, key: 'farmer' }], 11: [{ cmd: 'scroll', to: 'lastbot' }], 12: [{ cmd: 'scroll', to: 'followup' }],
-    13: [{ cmd: 'tap', label: 'Yes', key: 'tap' }], 14: [{ cmd: 'newchat' }, { cmd: 'type', text: FARMER, key: 'cache' }] };
+    13: [{ cmd: 'tap', label: 'Yes', key: 'tap' }], 15: [{ cmd: 'newchat' }, { cmd: 'type', text: FARMER, key: 'cache' }] };
   const XSTEPS = { 2: ['intake'], 3: ['router'], 4: ['rules'], 5: ['search', 'lanes'], 6: ['search', 'fuse'], 7: ['search', 'rerank'], 8: ['answer'], 9: ['critic'], 10: ['follow'] };
   const upTo = (map, n) => { let a = []; for (let k = 1; k <= n; k++) a = a.concat(map[k] || []); return a; };
+  const CUE = (icon, html) => `<div class="cue"><div class="big">${icon}</div><div class="cue-t">${html}</div></div>`;
   const READY = `Reply ready in <b>${secs(TURN.farmer.resp.trace.ms)}</b> · first, a look inside →`;
   async function insideX(n, prev, anim) {
     APP.veil(n >= 1 && n <= 10 ? READY : null);
@@ -327,13 +332,17 @@
       return XR.restore('farmer', k, phase);
     }
     if (n <= 12) { const flow = anim && prev === 10; if (!flow && !(n === 12 && prev === 11)) restore('farmer', 6); return XR.reply(!flow); }
-    if (n === 13) {
-      if (anim) { idle('<div class="big">👆</div><div>Ramesh taps “Yes”</div>'); const g = gen; await onceReply('tap'); if (g !== gen) return; await sleep(300); }
-      return XR.quick('tap', ['intake', 'answer'], !anim);
+    if (n === 13) {         // the tap, part 1: no AI needed to read it
+      if (anim) { idle(CUE('👆', 'Ramesh taps <em>“Yes”</em>')); head(TURN.tap.msg, 'tap'); const g = gen; await onceReply('tap'); if (g !== gen) return; await sleep(300); }
+      return XR.quick('tap', ['intake'], !anim);
     }
-    if (n === 14) {
-      if (anim) { idle('<div class="big">🧑‍🌾</div><div>A different farmer, a new chat,<br>the very same question</div>'); head(FARMER, 'type'); const g = gen; await onceReply('cache'); if (g !== gen) return; await sleep(300); }
-      return XR.quick('cache', ['intake', 'answer'], !anim);
+    if (n === 14) {         // the tap, part 2: the one AI call writes the new answer
+      if (anim && prev === 13 && X && X.t.key === 'tap') return XR.focus('answer', false);
+      return XR.quick('tap', ['answer'], true);
+    }
+    if (n === 15) {
+      if (anim) { idle(CUE('🧑‍🌾', 'A different farmer, a new chat,<br><em>the very same question</em>')); head(FARMER, 'type'); const g = gen; await onceReply('cache'); if (g !== gen) return; await sleep(300); }
+      return XR.quick('cache', ['answer'], !anim);
     }
   }
   FX['s-inside'] = {

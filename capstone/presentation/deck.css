@@ -149,3 +149,5 @@ body.show-app #device { opacity: 1; visibility: visible; transform: none; transi
 #rail { display: none; }                                   /* the Track B rail was more noise than signal */
 body.app-slide #chapter { opacity: 0; }                     /* demo slides: the two pane labels are the only header */
 #device iframe { pointer-events: none; }                    /* the app is driven by the deck: a click can't steal the keyboard */
+/* the kicker on each slide already names the section: the top-left chapter label only repeated it */
+#chapter { display: none; }
