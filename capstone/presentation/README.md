@@ -7,6 +7,7 @@ HTML slides that hold the real app and an X-ray of what happens inside each requ
 | `index_v2.html` | **v2, the short deck (recommended):** 11 slides, no backup slides | about 8 min 20 s |
 | `index.html` | v1, the full deck: 20 slides | about 10 min 20 s (9 min 30 s in short mode) |
 | `index_script.html` | **the speaker script for v2:** for every slide and every click, what is on screen, what to say, and the idea behind it in simple words, with real snippets | read before the demo |
+| `SCRIPT.md` | **the same script as plain markdown, easy to read on GitHub on a phone:** every slide, what to say, what you must know, and an explainer of every core idea at the end | rehearse with it |
 | `index_help.html` | our internal guide: every part of the project in short, numbers to remember, likely questions | read before the demo |
 
 Both decks share the same demo and the same engine. The difference is only how much comes after the demo.
