@@ -164,9 +164,10 @@
   function buildOverview() {
     const tile = (s, k, lbl) => `<div class="tile ${s.dataset.optional ? 'opt' : ''} ${SLIDES.indexOf(s) === D.i ? 'cur' : ''}" data-i="${SLIDES.indexOf(s)}">
       <div class="n">${lbl}</div><div class="t">${s.dataset.title}</div><div class="c">${s.dataset.chapter || ''} · ${s.dataset.time || 0}s</div></div>`;
+    const BACK = SLIDES.filter(s => s.classList.contains('appendix'));
     $('#overview').innerHTML = `<h3>Main · about ${Math.round(MAIN.reduce((a, s) => a + +(s.dataset.time || 0), 0) / 60)} min (short mode skips the optional ones)</h3>
-      <div class="grid">${MAIN.map((s, k) => tile(s, k, String(k + 1).padStart(2, '0'))).join('')}</div>
-      <h3>Backup slides for questions</h3><div class="grid">${SLIDES.filter(s => s.classList.contains('appendix')).map((s, k) => tile(s, k, 'B' + (k + 1))).join('')}</div>`;
+      <div class="grid">${MAIN.map((s, k) => tile(s, k, String(k + 1).padStart(2, '0'))).join('')}</div>` +
+      (BACK.length ? `<h3>Backup slides for questions</h3><div class="grid">${BACK.map((s, k) => tile(s, k, 'B' + (k + 1))).join('')}</div>` : '');
     $$('#overview .tile').forEach(t => t.onclick = () => { $('#overview').classList.remove('on'); go(+t.dataset.i, 0); });
   }
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); }

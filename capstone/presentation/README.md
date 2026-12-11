@@ -4,8 +4,9 @@ HTML slides that hold the real app and an X-ray of what happens inside each requ
 
 | File | What it is | Length |
 |---|---|---|
-| `index_v2.html` | **v2, the short deck (recommended):** 12 slides, related slides merged | about 8 min 30 s |
+| `index_v2.html` | **v2, the short deck (recommended):** 13 slides, no backup slides | about 9 min 20 s |
 | `index.html` | v1, the full deck: 20 slides | about 10 min 20 s (9 min 30 s in short mode) |
+| `index_script.html` | **the speaker script for v2:** for every slide and every click, what is on screen, what to say, and the idea behind it in simple words, with real snippets | read before the demo |
 | `index_help.html` | our internal guide: every part of the project in short, numbers to remember, likely questions | read before the demo |
 
 Both decks share the same demo and the same engine. The difference is only how much comes after the demo.
@@ -26,7 +27,7 @@ The deck scales to any screen size. It is designed for 16:9. GitHub's website on
 | ← / PgUp | previous step |
 | **P** | presenter window: notes for the current step, the next slide, time spent and pace |
 | **N** | notes strip at the bottom of the main screen |
-| **O** / Esc | overview of all slides, backup included; click one to jump to it |
+| **O** / Esc | overview of all slides (v1: backup included); click one to jump to it |
 | **S** | v1 only: short mode, skips the 3 optional slides |
 | **R** | restart the app demo on the current slide |
 | **B** | black screen |
@@ -37,7 +38,9 @@ The deck scales to any screen size. It is designed for 16:9. GitHub's website on
 
 You can also open a link with `#slide.step` at the end, e.g. `index_v2.html#3.8`.
 
-## Run of show, v2 (about 8 min 30 s)
+## Run of show, v2 (about 9 min 20 s)
+
+The full script, click by click, is in `index_script.html`.
 
 | # | Slide | Time | Speaker |
 |---|---|---|---|
@@ -47,13 +50,15 @@ You can also open a link with `#slide.step` at the end, e.g. `index_v2.html#3.8`
 | 4 | Four hard messages: Hindi, Aadhaar, injection, off-topic | 0:50 | B |
 | 5 | **The graded question:** how do you get reliable answers from a small 8B model? | 0:35 | C |
 | 6 | Where those 7 steps run (architecture) | 0:25 | C |
-| 7 | Could one big prompt do the whole job? (prompting + how the 8B broke) | 0:45 | C |
-| 8 | JSON from an 8B model: constrain lightly, check in code | 0:25 | C |
-| 9 | From 87 PDFs to the 4 passages an answer cites (RAG) | 0:40 | D |
-| 10 | 79 gold questions, every change measured (evaluation + results) | 0:45 | D |
-| 11 | Everything the Track B brief asked, and the evidence | 0:25 | D |
-| 12 | Close | 0:10 | A |
-| B1–B10 | Backup for questions: the 7 small-model moves, attacks, traces, limits and next, privacy and people, error handling, rules engine, follow-ups, the 7 failures, key terms | – | any |
+| 7 | Could one big prompt do the whole job? (prompting + how the 8B broke) | 0:40 | C |
+| 8 | Getting clean facts out of a small model (JSON: tried vs shipped). First to skip if short on time | 0:35 | C |
+| 9 | How search found the proof for “55% subsidy [S3]” (RAG: one real chunk, the three searches, why each choice) | 1:00 | D |
+| 10 | 79 gold questions, every change measured (evaluation + results) | 0:40 | D |
+| 11 | Tracing in LangSmith: one request, step by step | 0:30 | D |
+| 12 | Everything the Track B brief asked, and the evidence | 0:25 | A |
+| 13 | Close | 0:10 | A |
+
+v2 has no backup slides. For questions, use the Q&A in `index_help.html`, or open `index.html`, which still has them.
 
 ## Run of show, v1 (about 10 min 20 s)
 
@@ -107,6 +112,7 @@ py capstone/presentation/tools/build_app.py                        # app/index.h
 |---|---|
 | `index_v2.html` / `index.html` | the slides and the presenter notes (`<aside class="notes">`) |
 | `index_help.html` | the internal team guide |
+| `index_script.html` | the speaker script for v2 |
 | `deck.js` / `deck.css` | the slide engine: steps, keys, presenter window, overview, app bridge |
 | `xray.js` / `xray.css` | the X-ray panel and the four stress-test cards |
 | `slides.js` / `slides.css` | charts and animations for each slide |

@@ -104,7 +104,7 @@
 <h1>JanSahayak, explained simply</h1>
 <p class="sub">Our internal guide. Read it once before the demo; skim <a href="#s11">numbers</a> and <a href="#s12">questions</a> right before it. Every number here is from our final run (26 Nov) and <code>capstone/report/REPORT.md</code>.</p>
 <div class="top">
-  <a class="btn p" href="index_v2.html">Open the short deck (v2)</a><a class="btn" href="index.html">Open the full deck (v1)</a>
+  <a class="btn p" href="index_v2.html">Open the short deck (v2)</a><a class="btn" href="index_script.html">Speaker script</a><a class="btn" href="index.html">Open the full deck (v1)</a>
   <a class="btn" href="https://aakash-github.github.io/jansahayak">Live app</a><a class="btn" href="https://github.com/aakash-github/jansahayak">Repo</a>
 </div>
 
@@ -245,7 +245,7 @@
     <tr><th>Run</th><th>Accuracy</th><th>What changed</th></tr>
     <tr><td>First full run</td><td>82%</td><td>the frozen baseline</td></tr>
     <tr><td>Eval-driven fixes</td><td>90%</td><td>user group from clear hints; rank by the topic asked</td></tr>
-    <tr><td>Strict output schema</td><td>85%</td><td>made it worse, undone</td></tr>
+    <tr><td>Forced all 17 JSON fields (strict schema)</td><td>85%</td><td>made it worse, undone</td></tr>
     <tr><td><b>Final</b></td><td><b>91%</b> (72/79)</td><td>light decoding + checks; serve real requests mixed with tricks; fallbacks</td></tr>
   </table>
   <p><b>One prompt, no agents</b> (whole catalogue, ~5,000 tokens): zero-shot 73%, few-shot 72%, chain-of-thought 65% (worst: reasoning ate the output budget), decomposition 76%.</p>
@@ -368,9 +368,9 @@
 <section id="s16">
   <h2><span class="n">16</span>Running the deck</h2>
   <ul>
-    <li><b>Two versions.</b> <a href="index_v2.html">v2 (short)</a>: 12 slides, about 8½ minutes. <a href="index.html">v1 (full)</a>: 20 slides, about 10 minutes. Both share the same demo, and both work offline from the folder.</li>
+    <li><b>Two versions.</b> <a href="index_v2.html">v2 (short)</a>: 13 slides, about 9½ minutes, no backup slides; its click-by-click script is <a href="index_script.html">index_script.html</a>. <a href="index.html">v1 (full)</a>: 20 slides, about 10 minutes. Both share the same demo, and both work offline from the folder.</li>
     <li><b>Open</b> the file in Chrome or Edge, press <kbd>F</kbd> for full screen. Keep the whole <code>presentation</code> folder together.</li>
-    <li><b>Keys:</b> <kbd>→</kbd> / <kbd>Space</kbd> next · <kbd>←</kbd> back · <kbd>P</kbd> presenter window (notes + timers) · <kbd>N</kbd> notes on screen · <kbd>O</kbd> all slides, incl. backup · <kbd>B</kbd> black · <kbd>R</kbd> restart the demo · <kbd>3</kbd> <kbd>Enter</kbd> go to slide 3 · <kbd>H</kbd> help.</li>
+    <li><b>Keys:</b> <kbd>→</kbd> / <kbd>Space</kbd> next · <kbd>←</kbd> back · <kbd>P</kbd> presenter window (notes + timers) · <kbd>N</kbd> notes on screen · <kbd>O</kbd> all slides (v1: incl. backup) · <kbd>B</kbd> black · <kbd>R</kbd> restart the demo · <kbd>3</kbd> <kbd>Enter</kbd> go to slide 3 · <kbd>H</kbd> help.</li>
     <li><b>The demo</b> (slide 3) is the real app replaying the 27 Nov run. Each <kbd>→</kbd> shows one step. Going back rebuilds that step's screen. Clicks and typing inside the app are ignored on purpose, so the keys always reach the deck.</li>
     <li><b>Backup:</b> <code>slides.pdf</code> (v1) and <code>slides_v2.pdf</code> (v2) have every slide fully built, in case the laptop or browser fails.</li>
   </ul>
