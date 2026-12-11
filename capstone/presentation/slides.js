@@ -129,7 +129,7 @@
     init() {
       const W = 1000, H = 620, L = 80, R = 40, T = 40, B = 110, y0 = 70, y1 = 95;
       const X = i => L + 40 + i * ((W - L - R - 80) / 3), Y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
-      const P = [[0, 82, 'First full run'], [1, 90, 'Eval-driven fixes'], [2, 85, 'Strict output schema'], [3, 91, 'Final']];
+      const P = [[0, 82, 'First full run'], [1, 90, 'Eval-driven fixes'], [2, 85, 'Forced all 17 JSON fields'], [3, 91, 'Final']];
       let s = `<svg viewBox="0 0 ${W} ${H}">`;
       [70, 75, 80, 85, 90, 95].forEach(v => { s += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axl" x="${L - 14}" y="${Y(v) + 5}" text-anchor="end">${v}%</text>`; });
       s += `<line class="base" x1="${L}" x2="${W - R}" y1="${Y(76)}" y2="${Y(76)}"/><text class="bl" x="${W - R}" y="${Y(76) + 26}" text-anchor="end">best single prompt, no agents · 76%</text>`;

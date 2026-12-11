@@ -34,3 +34,49 @@
 /* ---------- the brief table, now a main slide: a little larger ---------- */
 #s-a1:not(.appendix) .tbl { font-size: 22px; margin-top: 36px; } #s-a1:not(.appendix) .tbl td { padding: 17px 14px; }
 .rg-s .v { font-size: 58px; } .rg-s .l { font-size: 19px; }
+
+/* ---------- knowledge (round 3): one real chunk, then the three searches for Ramesh's question ---------- */
+.rq { display: grid; grid-template-columns: 640px 1fr; gap: 40px; margin-top: 28px; }
+.rq-col { padding: 20px 24px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--line2); }
+.rq-col + .rq-col { border-top-color: var(--code); }
+.rq-h { display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 700; }
+.rq-h b { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font: 800 18px var(--mono); background: var(--panel3); color: var(--text); }
+.rq-col + .rq-col .rq-h b { background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--code); }
+.rq-nums { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 18px; color: var(--muted); flex-wrap: wrap; }
+.rq-nums span { padding: 6px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
+.rq-nums b { font: 800 22px var(--mono); color: var(--text); } .rq-nums i { color: var(--dim); font-style: normal; }
+.rq-chunk { margin-top: 14px; font-size: 17px; line-height: 1.6; padding: 12px 16px; }
+.rq-chunk mark { background: rgba(255,138,61,.22); color: var(--saffron2); border-radius: 4px; padding: 0 3px; }
+.rq-note { margin-top: 12px; font-size: 18px; color: var(--muted); line-height: 1.5; } .rq-note b { color: var(--text); }
+.rq-pool { margin-top: 10px; font-size: 18px; color: var(--muted); } .rq-pool b { color: var(--code-ink); font-family: var(--mono); }
+.rq-lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+.rq-lane { padding: 10px 12px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); border-top: 4px solid var(--saffron2); }
+.rq-lane.de { border-top-color: var(--code); } .rq-lane.rk { border-top-color: var(--green); }
+.rq-lane .lh { font: 700 15px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
+.rq-lane .ld { font-size: 15px; color: var(--muted); margin: 3px 0 8px; line-height: 1.35; min-height: 40px; }
+.rr { display: flex; align-items: baseline; gap: 8px; font-size: 16px; color: var(--text); padding: 4px 6px; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rr i { font: 700 14px var(--mono); font-style: normal; color: var(--dim); min-width: 24px; } .rr em { font-style: normal; color: var(--muted); font-size: 14px; }
+.rq-lane.rk .rr i { color: var(--green); }
+.rr.dull { opacity: .55; } .rr.miss { color: var(--red); font-size: 14px; margin-top: 4px; white-space: normal; }
+.rr.star { background: var(--saffron-bg); box-shadow: inset 0 0 0 1px rgba(255,138,61,.6); } .rr.star em { color: var(--saffron2); }
+.rq-story { margin-top: 12px; font-size: 18px; color: var(--muted); line-height: 1.5; } .rq-story b { color: var(--text); }
+.rq-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 22px; }
+.rp { padding: 12px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--saffron); font-size: 18px; color: var(--muted); line-height: 1.45; }
+.rp > b { display: block; font-size: 21px; color: var(--saffron2); margin-bottom: 2px; } .rp span b { color: var(--text); }
+
+/* ---------- tracing in LangSmith (round 3) ---------- */
+.ls { display: grid; grid-template-columns: 470px 520px 1fr; gap: 34px; margin-top: 26px; align-items: start; }
+.ls-tree, .ls-more figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: #fff; }
+.ls-img { position: relative; } .ls-img img { display: block; width: 100%; }
+.ls-pin { position: absolute; right: 3px; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--saffron); color: #fff;
+  font: 800 16px var(--mono); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.ls figcaption { background: var(--panel); color: var(--muted); font-size: 16px; padding: 8px 14px; }
+.ls-notes { display: flex; flex-direction: column; gap: 12px; }
+.ls-n { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--code); }
+.ls-n.ai { border-left-color: var(--ai); }
+.ls-n > b { width: 32px; height: 32px; border-radius: 50%; background: var(--saffron); color: #fff; display: flex; align-items: center; justify-content: center; font: 800 16px var(--mono); }
+.ls-n .t { font: 700 18px var(--mono); color: var(--text); } .ls-n .d { font-size: 17px; color: var(--muted); margin-top: 2px; }
+.ls-more { display: flex; flex-direction: column; gap: 16px; }
+.ls-more img { display: block; width: 100%; }
+.ls-own { font-size: 18px; color: var(--muted); line-height: 1.5; padding: 12px 16px; border-radius: 14px; background: var(--code-bg); border: 1px solid rgba(51,170,207,.4); }
+.ls-own b { color: var(--text); }

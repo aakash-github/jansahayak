@@ -258,36 +258,45 @@ You tell it who you are, in Hindi or English, typed or spoken. It finds the sche
 </section>
 
 <!-- =============================================================== 9. STRUCTURED OUTPUT -->
-<section class="slide" id="s-json" data-title="Structured output" data-chapter="Lesson 1 · the small model" data-brief="IV" data-time="25" data-steps="2">
+<section class="slide" id="s-json" data-title="Clean facts from the AI" data-chapter="The small model" data-brief="IV" data-time="35" data-steps="2">
   <div class="pad">
-    <div class="kicker">Lesson 1 · the small model</div>
-    <div class="h2">JSON from an 8B model: constrain lightly, check in code</div>
+    <div class="kicker">The small model · getting clean facts out</div>
+    <div class="h2">Getting clean facts out of a small model</div>
+    <div class="js-job">
+      <div class="js-msg">“I own 2 acres in Uttar Pradesh, age 40. Any help for irrigation?”</div>
+      <div class="js-ar">→ <b class="ai-t">Intake AI</b> →</div>
+      <div class="code-box js-out"><span class="c">// what intake returned (recorded run)</span>
+<div>{ <span class="k">"intent"</span>: <span class="s">"find_schemes"</span>,</div>
+<div>  <span class="k">"profile"</span>: { <span class="k">"occupation"</span>: <span class="s">"farmer"</span>, <span class="k">"state"</span>: <span class="s">"Uttar Pradesh"</span>, <span class="k">"age"</span>: <span class="n">40</span>, <span class="k">"land_acres"</span>: <span class="n">2</span> } }</div></div>
+      <div class="js-ar">→ <b class="code-t">Rules</b></div>
+    </div>
+    <div class="js-cap"><b>JSON</b> = facts in a fixed format that code can read. If one value is wrong, the rules decide wrong.</div>
     <div class="json-split">
       <div class="jcol bad-col" data-b="1">
-        <div class="jh"><span class="tag bad">tried · undone</span> Force all 17 profile fields at decode time</div>
-        <div class="jwhy">The model had to fill every field, so it made things up:</div>
+        <div class="jh"><span class="tag bad">tried · undone</span> A strict template with all 17 fields</div>
+        <div class="jwhy">A <b>schema</b> is a template: the fields the reply must have. We made the server force all 17, even ones Ramesh never mentioned. So the model guessed:</div>
         <div class="code-box jform"><div>{ <span class="k">"occupation"</span>: <span class="s">"farmer"</span>,</div>
           <div class="flag">  <span class="k">"has_land"</span>: <span class="x">false</span>,        <span class="c">← nobody said that</span></div>
           <div class="flag">  <span class="k">"business_type"</span>: <span class="x">"entrepreneur"</span>, <span class="c">← wrong field</span></div>
           <div class="flag">  <span class="k">"annual_income"</span>: <span class="x">null</span>,     <span class="c">← it had found this</span></div>
           <div>  … 13 more fields }</div></div>
-        <div class="score">Accuracy <span class="num">90%</span> → <span class="num red">85%</span></div>
+        <div class="score">Accuracy <span class="num">90%</span> → <span class="num red">85%</span>, so we undid it</div>
       </div>
       <div class="jcol good-col" data-b="2">
-        <div class="jh"><span class="tag ok">shipped</span> Four small guards</div>
+        <div class="jh"><span class="tag ok">shipped</span> A light template + 3 checks in code</div>
         <div class="guards">
-          <div class="gd" style="--d:150ms"><b>1</b><div><div class="gt">Fix only the shape</div><div class="ge"><span class="mono">intent</span> is one of 3 values, <span class="mono">profile</span> is an object</div></div></div>
-          <div class="gd" style="--d:350ms"><b>2</b><div><div class="gt">Check each field in code</div><div class="ge"><span class="mono">"age": 500</span> → dropped, the other facts kept</div></div></div>
-          <div class="gd" style="--d:550ms"><b>3</b><div><div class="gt">Broken JSON? Ask again</div><div class="ge">up to 2 retries</div></div></div>
-          <div class="gd" style="--d:750ms"><b>4</b><div><div class="gt">AI unreachable? Keyword rules</div><div class="ge">the message is still understood</div></div></div>
+          <div class="gd" style="--d:150ms"><b>1</b><div><div class="gt">Light template</div><div class="ge">only the shape is forced: <span class="mono">intent</span> is 1 of 3 words, <span class="mono">profile</span> is a box of facts</div></div></div>
+          <div class="gd" style="--d:350ms"><b>2</b><div><div class="gt">Code checks every value</div><div class="ge"><span class="mono">"age": 500</span> → dropped; the other facts are kept</div></div></div>
+          <div class="gd" style="--d:550ms"><b>3</b><div><div class="gt">Broken JSON? Ask again</div><div class="ge">up to 2 more tries</div></div></div>
+          <div class="gd" style="--d:750ms"><b>4</b><div><div class="gt">AI down? Keyword rules</div><div class="ge">words like “farmer” or “acres” still read the message</div></div></div>
         </div>
         <div class="score">Accuracy <span class="num green">91%</span> · 0 tool errors</div>
       </div>
     </div>
   </div>
-  <aside class="notes">The brief says small models fumble structured output. We learned the constraint must be light.
-→ [1] We first forced all 17 profile fields at decode time. The 8B model then had to fill every field, so it invented facts, put values in the wrong field, and dropped facts it had found. Accuracy fell from 90 to 85, so we undid it.
-→ [2] What shipped is four small guards. Decoding fixes only the shape. Code checks each field and drops a bad one, like age 500. Broken JSON is asked again, up to twice. And if the AI is down, keyword rules read the message. 91%, and zero tool errors.</aside>
+  <aside class="notes">The first AI step turns Ramesh's words into JSON: facts in a fixed format, like occupation farmer, age 40. Code reads these facts, so they must be clean. If one value is wrong, the rules decide wrong.
+→ [1] Our first idea: a strict template, called a schema, with all 17 profile fields, and make the server force the model to fill every one. It backfired. The model guessed the fields nobody mentioned, put values in the wrong field, and even dropped facts it had found. Accuracy fell from 90 to 85, so we undid it.
+→ [2] What shipped: a light template that only fixes the shape, then three checks in code. Every value is checked, so age 500 is dropped and the rest is kept. Broken JSON is asked again, up to two more times. And if the AI is down, simple keyword rules still read the message. 91%, and zero tool errors.</aside>
 </section>
 
 <!-- =============================================================== 11. CORPUS -->
@@ -440,7 +449,7 @@ You tell it who you are, in Hindi or English, typed or spoken. It finds the sche
       </div>
     </div>
   </div>
-  <aside class="notes">Every change was measured on the same set. Our first full run: 82%. Fixing what failed: 90%. One change made things worse, the strict output schema, so we undid it. Final: 91%. The best single prompt: 76%.
+  <aside class="notes">Every change was measured on the same set. Our first full run: 82%. Fixing what failed: 90%. One change made things worse, forcing the AI to fill all 17 JSON fields, so we undid it. Final: 91%. The best single prompt: 76%.
 → [1] Every reply type right, every gold scheme found, zero retrieval misses, zero hallucinations, zero safety violations. About five and a half seconds, two AI calls, 2,000 tokens, zero rupees. Seven still fail, all reasoning errors, and we know which.</aside>
 </section>
 
