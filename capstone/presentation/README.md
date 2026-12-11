@@ -54,7 +54,7 @@ You can also open a link with `#slide.step` at the end, e.g. `index_v2.html#3.8`
 | 10 | Everything the Track B brief asked, and the evidence | 0:25 | A |
 | 11 | Close | 0:10 | A |
 
-v2 has no backup slides. For questions, use the Q&A in `index_help.html`, or open `index.html`, which still has them. The speaker script (`index_script.html`) is being updated to these 11 slides.
+v2 has no backup slides. For questions, use the Q&A in `index_help.html`, or open `index.html`, which still has them. The click-by-click script for these 11 slides is in `index_script.html`.
 
 ## Run of show, v1 (about 10 min 20 s)
 
