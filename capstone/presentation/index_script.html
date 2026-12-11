@@ -75,7 +75,7 @@
 </head>
 <body>
 <nav>
-  <div class="brand"><div class="logo">ज</div><div><b>Speaker script</b><span>short deck · 13 slides</span></div></div>
+  <div class="brand"><div class="logo">ज</div><div><b>Speaker script</b><span>short deck · 11 slides</span></div></div>
   <a href="#start"><i>00</i>How to use this</a>
   <div class="grp">The story</div>
   <a href="#s1"><i>01</i>Meet Ramesh</a>
@@ -98,22 +98,20 @@
   <a href="#s4"><i>04</i>Four hard messages</a>
   <div class="grp">How it works</div>
   <a href="#s5"><i>05</i>The small-model answer</a>
-  <a href="#s6"><i>06</i>Architecture</a>
-  <a href="#s7"><i>07</i>One prompt vs our system</a>
-  <a href="#s8"><i>08</i>Clean facts (JSON)</a>
-  <a href="#s9"><i>09</i>Search (RAG)</a>
+  <a href="#s6"><i>06</i>One prompt vs our system</a>
+  <a href="#s7"><i>07</i>How we find the evidence</a>
   <div class="grp">Proof and close</div>
-  <a href="#s10"><i>10</i>Evaluation</a>
-  <a href="#s11"><i>11</i>Tracing (LangSmith)</a>
-  <a href="#s12"><i>12</i>The brief, part by part</a>
-  <a href="#s13"><i>13</i>Close</a>
+  <a href="#s8"><i>08</i>Evaluation</a>
+  <a href="#s9"><i>09</i>Tracing (LangSmith)</a>
+  <a href="#s10"><i>10</i>The brief, part by part</a>
+  <a href="#s11"><i>11</i>Close</a>
   <a href="#words"><i>✦</i>Words in one line</a>
 </nav>
 
 <main>
 <header id="start">
   <h1>Speaker script</h1>
-  <p class="sub">For the short deck (<code>index_v2.html</code>, 13 slides, about 9½ minutes). Each slide has four parts: <b>what is on the screen</b>, <b>what to say</b> at each click, <b>learn it</b> (the idea behind it, in simple words, with a real example) and <b>if they ask</b>.</p>
+  <p class="sub">For the short deck (<code>index_v2.html</code>, 11 slides, about 8 min 20 s). Each slide has four parts: <b>what is on the screen</b>, <b>what to say</b> at each click, <b>learn it</b> (the idea behind it, in simple words, with a real example) and <b>if they ask</b>.</p>
   <div class="top">
     <a class="btn p" href="index_v2.html">Open the deck</a>
     <a class="btn" href="index_help.html">Team guide</a>
@@ -125,9 +123,9 @@
     <tr><th>Slides</th><th>Speaker</th><th>Time</th><th>Topic</th></tr>
     <tr><td>1–2</td><td>A</td><td>1:00</td><td>Ramesh and the product</td></tr>
     <tr><td>3–4</td><td>B</td><td>3:20</td><td>The demo and four hard messages</td></tr>
-    <tr><td>5–8</td><td>C</td><td>2:15</td><td>Small model, architecture, prompting, clean facts</td></tr>
-    <tr><td>9–11</td><td>D</td><td>2:10</td><td>Search, evaluation, tracing</td></tr>
-    <tr><td>12–13</td><td>A</td><td>0:35</td><td>The brief and the close</td></tr>
+    <tr><td>5–6</td><td>C</td><td>1:25</td><td>The small-model answer, one prompt vs our system</td></tr>
+    <tr><td>7–9</td><td>D</td><td>2:00</td><td>Search, evaluation, tracing</td></tr>
+    <tr><td>10–11</td><td>A</td><td>0:35</td><td>The brief and the close</td></tr>
   </table>
   <p><b>Keys:</b> <code>→</code> or Space = next click · <code>←</code> = back · <code>P</code> = presenter window with notes and timer · <code>N</code> = notes on screen · <code>O</code> = all slides.</p>
   <div class="tip"><b>Colours on every slide:</b> <span class="ai">purple = AI</span> (the Qwen3-8B model), <span class="code">blue = plain code</span> (rules we wrote and can test), orange = highlight. If you remember one sentence for the whole talk, make it this one: <b>“Code decides. The model reads and writes.”</b></div>
@@ -538,66 +536,76 @@ key = sha256(json.dumps(body, sort_keys=<span class="k">True</span>))
 <!-- ============================================================ 5 -->
 <section class="slide" id="s5">
   <h2><span class="n">05</span>The small-model answer</h2>
-  <div class="meta"><span class="who">Speaker C</span><span>35 s</span><span>2 clicks</span></div>
+  <div class="meta"><span class="who">Speaker C</span><span>45 s</span><span>2 clicks</span></div>
+
   <div class="lbl screen">On the screen</div>
   <ul class="screen-list">
-    <li><b>The question the brief grades</b>: how do you get reliable answers from a small 8B model?</li>
-    <li><b>Our answer</b> (click 1): “Code decides. The model reads and writes.” and the same 7 steps from the demo: 2 purple (AI), 5 blue (code).</li>
-    <li><b>Three proofs</b> (click 2): 91% vs 76%, about 2,000 vs 5,000 tokens, 0 hallucinations and 0 safety violations.</li>
+    <li><b>Heading</b>: the question the brief grades: how do you get reliable answers from a small 8B model?</li>
+    <li><b>The rule</b>, in one line: “Code decides. The model only reads and writes.”</li>
+    <li><b>Diagram</b> (click 1): the app (on GitHub Pages) sends the message to our server (on Render). Inside the server are the same 7 steps as the demo. 2 are purple (AI): Intake and Answer, and only these two connect to <b>Qwen3-8B</b>. 5 are blue (code). Rules connects to “28 schemes, 60 rules”, Search to “1,884 passages”.</li>
+    <li><b>Three numbers</b> (click 2): 91% vs 76%, 2,000 vs 5,000 tokens, 0 hallucinations and 0 safety violations.</li>
   </ul>
+
   <div class="lbl say">Say</div>
-  <div class="click"><div class="k">start</div><div class="t">The brief grades one question directly: how do you get reliable answers from a small 8B model? It writes well, but it slips on rules, arithmetic and strict formats.</div></div>
-  <div class="click"><div class="k">click 1</div><div class="t">Our answer is one rule: code decides, the model reads and writes. You just saw it: of the seven steps, only two are AI. Reading the message and explaining the result. Everything else is code we can test.</div></div>
-  <div class="click"><div class="k">click 2</div><div class="t">It pays off: 91% against 76% for the best single prompt, with less than half the tokens, and zero hallucinations or safety violations on our 79 test questions.</div></div>
+  <div class="click"><div class="k">start</div><div class="t">The brief grades one question directly: how do you get reliable answers from a small 8B model? Our answer is one rule: code decides, the model only reads and writes.</div></div>
+  <div class="click"><div class="k">click 1</div><div class="t">Here is where it runs. The app on GitHub Pages calls our server on Render. Inside, LangGraph runs the seven steps you just saw. Only two of them use the model: Intake reads the message, Answer explains the result. Router, rules, search, critic and follow-up are plain code we can test. The rules read 28 schemes with 60 rules; search uses 1,884 passages from official PDFs.</div></div>
+  <div class="click"><div class="k">click 2</div><div class="t">It pays off: 91% against 76% for the best single prompt, less than half the tokens, and zero hallucinations and zero safety violations on our 79 test questions.</div></div>
+
   <div class="lbl t-learn">Learn it</div>
   <div class="learn">
-    <p><b>Hallucination</b> = the AI says something that is not in its sources, for example a scheme that does not exist. We count it as a hallucination if the answer names a scheme the tools did not return. Result: 0.</p>
-    <p><b>Why fewer tokens is better:</b> a small model gets confused by long prompts. The one-prompt version had all 28 schemes (about 5,000 tokens) in every call. Ours gives only the 5 relevant schemes and 4 passages.</p>
+    <h4>Why does a small model need this?</h4>
+    <p>An 8-billion-parameter model writes good sentences, but it slips on three things: rules (“age 18 to 40”), arithmetic (“is 45 more than 40?”) and strict formats (clean JSON). So we give it only the two jobs it is good at, reading a message and writing an explanation, and we do every decision in code.</p>
+
+    <h4>The boxes on the diagram, in plain words</h4>
+    <table>
+      <tr><th>Box</th><th>Simple meaning</th></tr>
+      <tr><td>App · GitHub Pages</td><td>the web page the user sees (built with React); GitHub Pages hosts it for free</td></tr>
+      <tr><td>Our server</td><td>a Python web server (FastAPI) that answers <code>/api/chat</code>. It is packed with all its data into one Docker box and runs on Render (free plan, 512 MB)</td></tr>
+      <tr><td>LangGraph</td><td>a library that runs our steps as a graph: boxes (steps) with arrows (which step comes next), all sharing one “state” (profile, results, answer…)</td></tr>
+      <tr><td>Qwen3-8B</td><td>the course's AI model, reached over the internet. Called at most twice per message</td></tr>
+      <tr><td>28 schemes, 60 rules</td><td>the file <code>schemes.json</code>: every scheme and its conditions, written as data</td></tr>
+      <tr><td>1,884 passages</td><td>the chunks of 33 official PDFs, with their meaning numbers, used by Search (slide 7)</td></tr>
+    </table>
+
+    <h4>The three numbers</h4>
+    <ul>
+      <li><b>91% vs 76%</b>: on our 79 test questions, our system vs the best single big prompt (slide 6 shows that test).</li>
+      <li><b>2,000 vs 5,000 tokens</b>: a token is about ¾ of a word. The single prompt sent all 28 schemes every time; we send only the 5 that fit and 4 passages. Shorter prompts confuse a small model less.</li>
+      <li><b>0 hallucinations</b>: a hallucination is the AI saying something not in its sources, like a scheme that does not exist. <b>0 safety violations</b>: never “you are eligible”, no unsafe links or numbers.</li>
+    </ul>
+
+    <h4>Where are the brief's “planner → executor → critic”?</h4>
+    <p>The brief uses these names. In the code: <b>planner</b> makes a fixed plan (eligibility → search → documents → links), <b>executor</b> runs those 4 tools, <b>critic</b> checks the answer and can send it back. On the slide we call them by what they do: planner + executor = Rules + Search, and the critic is the Critic.</p>
+<pre><span class="c"># backend/app/agents.py · the main road through the graph</span>
+g.add_conditional_edges(<span class="s">"intake"</span>, route_after_intake, ...)   <span class="c"># the router</span>
+g.add_edge(<span class="s">"planner"</span>, <span class="s">"executor"</span>)                           <span class="c"># rules + search</span>
+g.add_edge(<span class="s">"executor"</span>, <span class="s">"answer"</span>)
+g.add_edge(<span class="s">"answer"</span>, <span class="s">"critic"</span>)
+g.add_conditional_edges(<span class="s">"critic"</span>, route_after_critic, {<span class="s">"answer"</span>: <span class="s">"answer"</span>, <span class="s">"suggest"</span>: <span class="s">"suggest"</span>})</pre>
+
+    <h4>How we keep the model's JSON clean (not on the slides; for questions)</h4>
+    <p>Intake must return JSON, facts in a fixed text format like <code>{"age": 40}</code>. Four guards:</p>
+    <ol>
+      <li><b>Light template</b>: the server can only return the right shape (an <code>intent</code> from 3 words, and a <code>profile</code>). This is called constrained decoding.</li>
+      <li><b>Code checks every value</b>: <code>"age": 500</code> is dropped, the other facts are kept (pydantic validation).</li>
+      <li><b>Broken JSON? Ask again</b>, up to 2 more times.</li>
+      <li><b>AI down? Keyword rules</b> read the message (“acres”, “किसान” = farmer).</li>
+    </ol>
+    <p><b>The lesson:</b> we first forced all 17 profile fields. The model then guessed the empty ones, and accuracy fell from 90% to 85%, so we undid it. Less forcing, more checking.</p>
+
+    <h4>Other things the server does</h4>
+    <p>Rate limit (15 messages a minute per user, 40 for everyone, to protect the shared course key), a reply cache (300 replies, 1 hour), session memory (your profile during one chat), and a trace for every request. At most 10 steps per message, so it can never loop forever.</p>
   </div>
+
+  <div class="lbl ask">If they ask</div>
+  <div class="qa"><b>Why not a bigger model?</b><span>Track B gives every group only Qwen3-8B; working around a small model is the point of the track.</span></div>
+  <div class="qa"><b>What if the model returns bad JSON?</b><span>Code checks each value and drops bad ones, asks again up to twice, and if the AI is down, keyword rules read the message. 0 tool errors on our 79 questions.</span></div>
+  <div class="qa"><b>Is there a database?</b><span>No. All data ships inside the container; chats live in server memory.</span></div>
 </section>
 
 <!-- ============================================================ 6 -->
 <section class="slide" id="s6">
-  <h2><span class="n">06</span>Where those 7 steps run (architecture)</h2>
-  <div class="meta"><span class="who">Speaker C</span><span>25 s</span><span>2 clicks</span></div>
-  <div class="lbl screen">On the screen</div>
-  <ul class="screen-list">
-    <li><b>Top row</b>: the citizen's phone → our server.</li>
-    <li><b>Dashed box</b>: LangGraph, with the same 7 steps. Below it: the short roads (ask, which, refuse) and the note that Rules + Search are the “planner → executor” in the brief's words.</li>
-    <li><b>Three boxes</b> (click 2): the model (only Intake and Answer use it), <code>schemes.json</code> (the rules), and the 1,884 passages with their meaning numbers.</li>
-    <li><b>Green chips</b>: what the brief asked for in Part IV, ticked.</li>
-  </ul>
-  <div class="lbl say">Say</div>
-  <div class="click"><div class="k">start</div><div class="t">Where do those 7 steps run? The citizen uses a React app on GitHub Pages. It calls our FastAPI server in Docker on Render, which limits the rate, caches, keeps session memory and traces every request.</div></div>
-  <div class="click"><div class="k">click 1</div><div class="t">Inside is a LangGraph graph with the same 7 steps, at most 10 steps per message. Off-topic or vague messages take a short road with a fixed reply. In the brief's words, Rules and Search are the planner and executor, and the critic can send an answer back for a rewrite.</div></div>
-  <div class="click"><div class="k">click 2</div><div class="t">Only Intake and Answer call Qwen3-8B. Rules reads schemes.json; Search uses the 1,884 passages. No database: everything ships inside the container.</div></div>
-  <div class="lbl t-learn">Learn it</div>
-  <div class="learn">
-    <table>
-      <tr><th>Word</th><th>Simple meaning</th></tr>
-      <tr><td>React app</td><td>the web page the user sees; it runs in the browser</td></tr>
-      <tr><td>GitHub Pages</td><td>free hosting for that page</td></tr>
-      <tr><td>FastAPI</td><td>the Python web server that answers <code>/api/chat</code></td></tr>
-      <tr><td>Docker / Render</td><td>Docker packs the server and data into one box; Render runs that box online (free plan, 512 MB)</td></tr>
-      <tr><td>LangGraph</td><td>a library that runs our steps as a graph: boxes (steps) with arrows (which step comes next), sharing one “state” (profile, results, answer…)</td></tr>
-      <tr><td>Planner → executor → critic</td><td>the brief's names. Planner = decide which tools to run (ours is a fixed plan). Executor = run them. Critic = check the answer.</td></tr>
-      <tr><td>4 tools</td><td>eligibility, search, documents, links</td></tr>
-      <tr><td>Rate limit</td><td>15 messages a minute per user, 40 for everyone, so no one can use up the shared course key</td></tr>
-      <tr><td>Session memory</td><td>the server remembers your profile during one chat (in memory, not in a database)</td></tr>
-    </table>
-<pre><span class="c"># backend/app/agents.py · the graph (the main road)</span>
-g.add_conditional_edges(<span class="s">"intake"</span>, route_after_intake, ...)   <span class="c"># router</span>
-g.add_edge(<span class="s">"planner"</span>, <span class="s">"executor"</span>)
-g.add_edge(<span class="s">"executor"</span>, <span class="s">"answer"</span>)
-g.add_edge(<span class="s">"answer"</span>, <span class="s">"critic"</span>)
-g.add_conditional_edges(<span class="s">"critic"</span>, route_after_critic, {<span class="s">"answer"</span>: <span class="s">"answer"</span>, <span class="s">"suggest"</span>: <span class="s">"suggest"</span>})</pre>
-    <p>Note: in the code the steps are called intake, planner, executor, answer, critic, suggest. On the slides we call them Intake, Router, Rules, Search, Answer, Critic, Follow-up because those names say what they do. Planner + executor = Rules + Search; suggest = Follow-up.</p>
-  </div>
-</section>
-
-<!-- ============================================================ 7 -->
-<section class="slide" id="s7">
-  <h2><span class="n">07</span>Could one big prompt do the whole job?</h2>
+  <h2><span class="n">06</span>Could one big prompt do the whole job?</h2>
   <div class="meta"><span class="who">Speaker C</span><span>40 s</span><span>3 clicks</span></div>
   <div class="lbl screen">On the screen</div>
   <ul class="screen-list">
@@ -623,113 +631,84 @@ g.add_conditional_edges(<span class="s">"critic"</span>, route_after_critic, {<s
   </div>
 </section>
 
-<!-- ============================================================ 8 -->
-<section class="slide" id="s8">
-  <h2><span class="n">08</span>Getting clean facts out of a small model</h2>
-  <div class="meta"><span class="who">Speaker C</span><span>35 s</span><span>2 clicks</span><span>first to skip if short on time</span></div>
-  <div class="lbl screen">On the screen</div>
-  <ul class="screen-list">
-    <li><b>Top row</b>: Ramesh's message → Intake AI → the real JSON it returned → Rules. Under it: what JSON is, in one line.</li>
-    <li><b>Red card</b> (click 1): what we tried and undid: a strict template (schema) with all 17 fields. The model guessed. 90% → 85%.</li>
-    <li><b>Green card</b> (click 2): what shipped: a light template and 3 checks in code. 91%, 0 tool errors.</li>
-  </ul>
-  <div class="lbl say">Say</div>
-  <div class="click"><div class="k">start</div><div class="t">The first AI step turns Ramesh's words into JSON: facts in a fixed format, like occupation farmer, age 40. Code reads these facts, so they must be clean. If one value is wrong, the rules decide wrong.</div></div>
-  <div class="click"><div class="k">click 1</div><div class="t">Our first idea: a strict template, a schema, with all 17 profile fields, and make the server force the model to fill every one. It backfired. The model guessed the fields nobody mentioned, put values in the wrong field, and dropped facts it had found. Accuracy fell from 90 to 85, so we undid it.</div></div>
-  <div class="click"><div class="k">click 2</div><div class="t">What shipped: a light template that only fixes the shape, then three checks in code. Every value is checked, so age 500 is dropped and the rest is kept. Broken JSON is asked again, up to two more times. And if the AI is down, simple keyword rules still read the message. 91%, and zero tool errors.</div></div>
-  <div class="lbl t-learn">Learn it</div>
-  <div class="learn">
-    <h4>Why is this slide here?</h4>
-    <p>The brief says small models are bad at structured output, and asks how we handle errors like bad JSON. This slide is our answer, and it has a real lesson: <b>forcing more structure made the model worse</b>. It also explains the red “85% ✕” point on the evaluation chart (slide 10).</p>
-    <h4>The words</h4>
-    <ul>
-      <li><b>JSON</b>: a simple text format for data: <code>{"age": 40}</code>.</li>
-      <li><b>Schema</b>: a template that says which fields the JSON must have and what type each is.</li>
-      <li><b>Constrained decoding</b>: the model server can only produce text that fits the schema. Like a form with fixed boxes.</li>
-      <li><b>Validation</b>: after the reply arrives, our code checks each value (type and range) with a library called pydantic.</li>
-    </ul>
-    <h4>The light template we kept</h4>
-<pre><span class="c"># forced at decode time: only the shape</span>
-{ <span class="k">"intent"</span>: one of [<span class="s">"find_schemes"</span>, <span class="s">"scheme_question"</span>, <span class="s">"out_of_scope"</span>],
-  <span class="k">"profile"</span>: { ...any facts the user said... } }
-<span class="c"># checked afterwards in code, field by field:</span>
-age: whole number 0-120 · occupation: farmer | student | entrepreneur · category: general | obc | sc | st | ...</pre>
-    <h4>The retry and the fallback</h4>
-<pre><span class="c"># backend/app/llm.py · chat_json</span>
-<span class="k">for</span> _ <span class="k">in</span> range(retries + <span class="n">1</span>):           <span class="c"># retries = 2</span>
-    text = <span class="k">await</span> chat(...)
-    <span class="k">try</span>: <span class="k">return</span> json.loads(text)
-    <span class="k">except</span>: messages += [<span class="s">"That was not valid JSON. Reply with ONLY the JSON object."</span>]
-<span class="c"># AI unreachable? intake uses keyword rules: "acres" / "किसान" = farmer, "लाख" = 100000</span></pre>
-    <p><b>Why did the strict template hurt?</b> With 17 boxes to fill, a small model fills them, even with guesses. Ramesh never said if he has a business, but the model had to write something.</p>
-  </div>
-  <div class="lbl ask">If they ask</div>
-  <div class="qa"><b>What are the “0 tool errors”?</b><span>Across the 79 test questions, no tool (eligibility, search, documents, links) failed because of bad input from the model.</span></div>
-</section>
+<!-- ============================================================ 7 -->
+<section class="slide" id="s7">
+  <h2><span class="n">07</span>How we find the evidence behind every answer</h2>
+  <div class="meta"><span class="who">Speaker D</span><span>50 s</span><span>1 click</span></div>
 
-<!-- ============================================================ 9 -->
-<section class="slide" id="s9">
-  <h2><span class="n">09</span>How search found the proof for “55% subsidy [S3]” (RAG)</h2>
-  <div class="meta"><span class="who">Speaker D</span><span>60 s</span><span>2 clicks</span></div>
   <div class="lbl screen">On the screen</div>
-  <ul class="screen-list">
-    <li><b>Left, “Prepared once”</b>: 87 PDFs → 33 clean (995 pages) → 1,884 chunks, and one real chunk: Per Drop More Crop, page 6, with the “55% for small and marginal farmers” line highlighted.</li>
-    <li><b>Right, “For Ramesh's question”</b> (click 1): three columns. Keywords (BM25), Meaning (embeddings), and the Reranker's best 4. The orange row is the “55%” chunk: missed by keywords, found by meaning at #4, kept by the reranker as S3.</li>
-    <li><b>Bottom</b> (click 2): three measured results that justify the choices.</li>
-  </ul>
+  <p>Five cards from left to right, each with a name, one line, and one small sample:</p>
+  <table>
+    <tr><th>Card</th><th>Line</th><th>Sample</th><th>Real or example?</th></tr>
+    <tr><td>1 Rules</td><td>pick the schemes that may fit; search only their PDFs</td><td>rule: age 18 to 40 · Ramesh: 40 · ✓ met</td><td>real (the PM-KMY pension rule)</td></tr>
+    <tr><td>2 Chunks</td><td>PDFs cut into 300-word pieces, each with its page</td><td>“…55% for small and marginal farmers…” · PDMC guidelines · page 6</td><td>real (chunk 1006)</td></tr>
+    <tr><td>3 Keywords (BM25)</td><td>finds passages with the same words</td><td>help for <u>irrigation</u> = micro <u>irrigation</u> scheme</td><td>simple example</td></tr>
+    <tr><td>4 Meaning (embeddings)</td><td>finds passages with the same meaning, even in other words</td><td>money for drip pipes ≈ subsidy for micro irrigation</td><td>simple example</td></tr>
+    <tr><td>5 Reranker</td><td>reads the question with each passage; keeps the best 4</td><td>✓ “55% for small farmers…” · ✗ a list of abbreviations</td><td>real (from Ramesh's search)</td></tr>
+  </table>
+  <p>Under the cards: the answer cites what it used, “55% subsidy [S3]”, which links to page 6 of the official PDF. Click 1 adds three measured results.</p>
+
   <div class="lbl say">Say</div>
-  <div class="click"><div class="k">start</div><div class="t">How does search find the proof for an answer? Two parts. First, once, offline: we collected 87 official PDFs, kept the 33 clean ones, 995 pages, and cut them into 1,884 chunks. A chunk is a 300-word piece. The last 50 words repeat in the next chunk, so a rule is never cut in half. Every chunk keeps its PDF and page. Here is one real chunk: Per Drop More Crop, page 6, “55% for small and marginal farmers”.</div></div>
-  <div class="click"><div class="k">click 1</div><div class="t">Then, for Ramesh's question: the rules picked his 5 schemes, so we search only their 673 chunks. Keyword search looks for the same words. It ranked a list of abbreviations at number 4 and missed our 55% chunk completely. Meaning search found it at number 4. We merge the two lists, then a reranker reads the question and each chunk together and keeps the best 4. The 55% chunk is S3, and the answer's “55% subsidy” cites S3.</div></div>
-  <div class="click"><div class="k">click 2</div><div class="t">Every choice was measured. 300-word chunks found the right scheme for all 15 search test questions. The reranker put the right scheme first 13 times instead of 11. And because the rules narrow the search first, zero retrieval misses on our 79 questions.</div></div>
+  <div class="click"><div class="k">start</div><div class="t">How do we find the evidence behind an answer? Five pieces. First the rules: they pick the schemes that may fit, like Ramesh's age 40 against a rule of 18 to 40, so we search only those schemes' PDFs. The PDFs are cut into chunks of 300 words, and each chunk keeps its page. Keyword search, BM25, finds passages with the same words. Embeddings find passages with the same meaning, even in different words. Then a reranker reads the question together with each passage and keeps the best four. That is how “55% subsidy” in the answer links to page 6 of the official PDF.</div></div>
+  <div class="click"><div class="k">click 1</div><div class="t">Each choice was measured. 300-word chunks found the right scheme for all 15 test questions. The reranker put it first 13 times instead of 11. And because the rules narrow the search first, zero search misses on our 79 questions.</div></div>
+  <div class="tip">Point at each card as you say its sentence. Don't read the samples aloud; they are there so people <i>see</i> the idea.</div>
+
   <div class="lbl t-learn">Learn it</div>
   <div class="learn">
     <h4>RAG in one sentence</h4>
-    <p><b>Retrieval-Augmented Generation</b>: before the AI writes, we <i>retrieve</i> (find) the right passages from real documents and give them to it, so it writes from evidence, not from memory.</p>
-    <h4>Why 87 → 33?</h4>
-    <p>Every PDF got a tag. 33 are “use”: official, English, readable. The rest: 20 duplicates or extras for later, 16 written for officials or banks, 15 scanned images (no text without OCR), 2 not in English, 1 broken link. The 33 have 995 pages.</p>
-    <h4>Chunks and overlap, with an example</h4>
-    <p>A PDF is too long to give to the model, so we cut it into pieces. If a rule sits on the border, e.g. “…assistance will be 55% / for small and marginal farmers”, a clean cut would split it. With 50 words of overlap, the end of chunk 1005 is repeated at the start of chunk 1006, so the full sentence is in 1006.</p>
+    <p><b>Retrieval-Augmented Generation</b>: before the AI writes, we <i>retrieve</i> (find) the right passages from real documents and give them to it, so it writes from evidence, not from memory. This slide is the “retrieve” part.</p>
+
+    <h4>1 · Rules first</h4>
+    <p>The rules engine (demo step 4) already knows which schemes may fit Ramesh: 5 of 28. So search looks only inside those 5 schemes' PDFs: <b>673 of 1,884</b> chunks. Why: people describe themselves (“farmer, 2 acres, UP”), not a scheme. Searching all PDFs with that finds the right scheme in the top 4 only <b>67%</b> of the time. Rules first: <b>0 misses</b>.</p>
+
+    <h4>2 · Chunks</h4>
+    <p>We collected 87 official PDFs and kept 33 (official, English, readable): 995 pages. The rest were duplicates, written for banks or officials, scanned images, or not in English. A PDF is too long to give to the model, so we cut it into pieces of 300 words. The last 50 words of a piece repeat at the start of the next (overlap), so a rule on the border is never cut in half. Each piece keeps its PDF link and page; that is how an answer can cite “page 6”.</p>
 <pre><span class="c">// backend/data/chunks.json · chunk 1006 (real, shortened)</span>
 { <span class="k">"id"</span>: <span class="n">1006</span>, <span class="k">"scheme_id"</span>: <span class="s">"FARM-05"</span>, <span class="k">"title"</span>: <span class="s">"Per Drop More Crop (PDMC)"</span>, <span class="k">"page"</span>: <span class="n">6</span>,
-  <span class="k">"source_url"</span>: <span class="s">"https://pmksy.gov.in/microirrigation/.../Revised_PDMC_Operational_Guidelines2023.pdf"</span>,
-  <span class="k">"text"</span>: <span class="s">"be monitored through web-portal of PDMC ... ix. The pattern of assistance payable to the
-           beneficiary under the micro irrigation scheme will be <span class="h">55% for small and marginal farmers</span>
-           and 45% for other farmers ..."</span> }</pre>
-    <h4>The three search methods, in one line each</h4>
-    <ul>
-      <li><b>BM25 (keywords)</b>: counts shared words; rare words count more. Good for exact names (“PMFBY”, “Rs 6000”).</li>
-      <li><b>Embeddings (meaning)</b>: text → 384 numbers (model: bge-small); close numbers = close meaning. Good for paraphrases.</li>
-      <li><b>RRF</b>: merges two ranked lists; each passage scores 1/(60 + rank) per list. High in both = wins.</li>
-      <li><b>Reranker (cross-encoder, MiniLM)</b>: reads question + passage together and scores the pair. Most accurate, so used last, on only 12.</li>
-    </ul>
-    <h4>The three proof numbers, explained</h4>
+  <span class="k">"text"</span>: <span class="s">"... The pattern of assistance payable to the beneficiary under the micro irrigation
+           scheme will be <span class="h">55% for small and marginal farmers</span> and 45% for other farmers ..."</span> }</pre>
+
+    <h4>3 · Keywords (BM25)</h4>
+    <p>Counts how many words of the question appear in a passage; rare words count more than common ones (“irrigation” counts more than “for”). Fast and exact, great for names like “PMFBY” or “Rs 6000”. But it does not understand meaning. Real example: for Ramesh, it ranked a page that is only a <b>list of abbreviations</b> at number 4 (it repeats scheme names), and it <b>missed the “55%” chunk</b> completely.</p>
+
+    <h4>4 · Meaning (embeddings)</h4>
+    <p>A small model (bge-small) turns any text into <b>384 numbers</b>, called an embedding. Texts with similar meaning get similar numbers, even with no shared words. We made the numbers for all 1,884 chunks once (a 2.9 MB file); for each question we make its numbers and take the 20 closest chunks. Real example: it found the “55%” chunk at number 4, the one keyword search missed.</p>
+
+    <h4>Between 4 and 5: merging the two lists (RRF)</h4>
+    <p>Not on this slide, but shown in the demo (step 6). Each passage scores <code>1 / (60 + its rank)</code> in each list; we add the scores and keep the top 12. High in both lists wins.</p>
+
+    <h4>5 · Reranker</h4>
+    <p>Keyword and meaning search look at the question and a passage <i>separately</i>. A reranker (a cross-encoder called MiniLM) reads them <i>together</i> as one pair and scores how well the passage answers the question. More accurate but slower, so it only checks the 12 merged candidates and keeps the best 4: <b>[S1]–[S4]</b>. For Ramesh, the “55%” chunk became S3 and the abbreviation list was dropped.</p>
+
+    <h4>The three measured results</h4>
     <table>
-      <tr><th>Claim</th><th>Test</th><th>Numbers</th></tr>
-      <tr><td>300-word chunks are best</td><td>15 search questions that don't name a scheme; is the right scheme in the top 4? (recall@4)</td><td>150 words: 14/15 · <b>300: 15/15</b> · 500: 14/15</td></tr>
-      <tr><td>The reranker helps</td><td>same 15 questions; is the right scheme <b>first</b>?</td><td>keywords only 11/15 → full setup <b>13/15</b></td></tr>
-      <tr><td>Rules first</td><td>all 79 gold questions</td><td>searching all 1,884 chunks finds the right scheme in the top 4 only 67% of the time; inside the rules' 5 schemes: 0 misses</td></tr>
+      <tr><th>On screen</th><th>The test</th><th>Numbers</th></tr>
+      <tr><td>15/15 with 300-word chunks</td><td>15 questions that don't name a scheme; is the right scheme in the top 4? (recall@4)</td><td>150 words: 14/15 · <b>300: 15/15</b> · 500: 14/15</td></tr>
+      <tr><td>11 → 13 of 15 ranked first</td><td>same 15 questions; is the right scheme <b>first</b>?</td><td>keywords only: 11 · full setup with reranker: <b>13</b></td></tr>
+      <tr><td>0 misses on 79, rules first</td><td>all 79 gold questions</td><td>searching everything: 67% found · inside the rules' schemes: 0 misses</td></tr>
     </table>
-    <p><b>Recall@k</b> = out of all test questions, how many had the right answer in the top k results. Recall@4 = in the top 4.</p>
-    <p><b>Why rules first?</b> People describe themselves (“farmer, 2 acres, UP”), not a scheme. Searching everything with that finds random pages. Letting the rules pick the schemes first, then searching only their PDFs, is both faster and more accurate.</p>
+    <p><b>Recall@k</b> = out of all test questions, how many had the right answer in the top k results.</p>
   </div>
+
   <div class="lbl ask">If they ask</div>
-  <div class="qa"><b>Why did keywords rank a list of abbreviations so high?</b><span>Our search question includes the 5 scheme names, and that page repeats many scheme names. BM25 counts words, it does not understand. That is exactly why we add meaning search and a reranker.</span></div>
-  <div class="qa"><b>Where do the embeddings come from?</b><span>The course embedding API (bge-small-en-v1.5), with the same model run locally as a fallback. All 1,884 chunk embeddings are made once and stored in a 2.9 MB file.</span></div>
+  <div class="qa"><b>Are the samples on cards 3 and 4 real?</b><span>They are simple examples of the idea. Cards 1, 2 and 5 are real, from Ramesh's request.</span></div>
+  <div class="qa"><b>Why 300 words?</b><span>We tested 150, 300 and 500. Only 300 found the right scheme for all 15 test questions. 150 cuts rules away from their context; 500 gets split again by the embedding model's limit anyway.</span></div>
+  <div class="qa"><b>What if the embedding service is down?</b><span>Search falls back to keywords only, and the chat keeps working.</span></div>
 </section>
 
-<!-- ============================================================ 10 -->
-<section class="slide" id="s10">
-  <h2><span class="n">10</span>Evaluation: 79 gold questions</h2>
+<!-- ============================================================ 8 -->
+<section class="slide" id="s8">
+  <h2><span class="n">08</span>Evaluation: 79 gold questions</h2>
   <div class="meta"><span class="who">Speaker D</span><span>40 s</span><span>1 click</span></div>
   <div class="lbl screen">On the screen</div>
   <ul class="screen-list">
     <li><b>Chips</b>: the 79 questions by type (41 find, 18 one scheme, 6 multi-turn, 4 vague, 5 off-topic, 5 safety traps; 7 of them in Hindi).</li>
     <li><b>The line</b>: a reply passes only if all 4 checks pass.</li>
-    <li><b>Chart</b>: accuracy across our runs: 82% → 90% → 85% (forcing all 17 JSON fields, undone) → 91%. Dotted line: the best single prompt, 76%.</li>
+    <li><b>Chart</b>: accuracy across our runs: 82% → 90% → 91%. Dotted line: the best single prompt, 76%.</li>
     <li><b>Tiles</b> (click 1): 91%, 0 hallucinations, 0 safety violations, 100% right kind of reply, 100% completed; speed and cost; the 7 that still fail.</li>
   </ul>
   <div class="lbl say">Say</div>
-  <div class="click"><div class="k">start</div><div class="t">How do we know it works? Our data team wrote 79 questions with gold answers from the official rules, not from the system's output: finding schemes, single-scheme questions, multi-turn chats, vague requests, off-topic, safety traps, and seven in Hindi. A reply passes only if all four checks pass. Every change was measured on the same set: first run 82%, fixing what failed 90%. Forcing all 17 JSON fields made it worse, so we undid it. Final: 91%. The best single prompt: 76%.</div></div>
+  <div class="click"><div class="k">start</div><div class="t">How do we know it works? Our data team wrote 79 questions with gold answers from the official rules, not from the system's output: finding schemes, single-scheme questions, multi-turn chats, vague requests, off-topic, safety traps, and seven in Hindi. A reply passes only if all four checks pass. Every change was measured on the same set: first run 82%, fixing what failed 90%, final 91%. The best single prompt: 76%.</div></div>
   <div class="click"><div class="k">click 1</div><div class="t">Zero hallucinations, zero safety violations, every reply type right, no crashes. About five and a half seconds, two AI calls, 2,000 tokens, zero rupees. Seven still fail, all reasoning errors, and we know which ones.</div></div>
   <div class="lbl t-learn">Learn it</div>
   <div class="learn">
@@ -744,14 +723,16 @@ age: whole number 0-120 · occupation: farmer | student | entrepreneur · catego
     </ol>
     <h4>Speed words</h4>
     <p><b>p50 5.5 s</b> = half of all questions were answered within 5.5 seconds. <b>p95 10.7 s</b> = 95 of 100 within 10.7 seconds. Cost ₹0 because the course model is free for us.</p>
+    <h4>The three runs on the chart</h4>
+    <p><b>82%</b>: the first full run. <b>90%</b>: after fixing what the failures showed (for example, asking instead of guessing, and Hindi replies). <b>91%</b>: the final system. One test in between, forcing all 17 JSON fields, scored 85% and was undone; it is not on the chart, but it is a good answer if someone asks “did anything make it worse?”.</p>
     <h4>The 7 failures</h4>
     <p>4 answers left out a fact the gold answer needed. 3 school students were shown college schemes. None was unsafe, and none invented a scheme.</p>
   </div>
 </section>
 
-<!-- ============================================================ 11 -->
-<section class="slide" id="s11">
-  <h2><span class="n">11</span>Tracing in LangSmith</h2>
+<!-- ============================================================ 9 -->
+<section class="slide" id="s9">
+  <h2><span class="n">09</span>Tracing in LangSmith</h2>
   <div class="meta"><span class="who">Speaker D</span><span>30 s</span><span>1 click</span></div>
   <div class="lbl screen">On the screen</div>
   <ul class="screen-list">
@@ -780,9 +761,9 @@ age: whole number 0-120 · occupation: farmer | student | entrepreneur · catego
   </div>
 </section>
 
-<!-- ============================================================ 12 -->
-<section class="slide" id="s12">
-  <h2><span class="n">12</span>Everything the Track B brief asked, and the evidence</h2>
+<!-- ============================================================ 10 -->
+<section class="slide" id="s10">
+  <h2><span class="n">10</span>Everything the Track B brief asked, and the evidence</h2>
   <div class="meta"><span class="who">Speaker A</span><span>25 s</span><span>no clicks</span></div>
   <div class="lbl screen">On the screen</div>
   <p>A table with the brief's 6 parts. For each: what the brief asks, what we built, and the evidence (a number or a file).</p>
@@ -792,20 +773,20 @@ age: whole number 0-120 · occupation: farmer | student | entrepreneur · catego
   <div class="learn">
     <table>
       <tr><th>Part</th><th>In plain words</th><th>Where you saw it</th></tr>
-      <tr><td>I Spec</td><td>write down what the app must do, and a test set</td><td>slide 10 (79 questions)</td></tr>
-      <tr><td>II Prompting</td><td>try one big prompt in 3+ ways and explain how it fails</td><td>slide 7</td></tr>
-      <tr><td>III RAG</td><td>find evidence in documents and cite it, and measure the search</td><td>slides 3 and 9</td></tr>
-      <tr><td>IV Agents</td><td>several steps with tools, memory and error handling</td><td>slides 3, 6, 8</td></tr>
-      <tr><td>V Eval</td><td>measure accuracy, speed, cost, failures; trace requests</td><td>slides 10 and 11</td></tr>
-      <tr><td>VI Ship</td><td>a real app online, safe and private</td><td>slides 3, 4, 6</td></tr>
+      <tr><td>I Spec</td><td>write down what the app must do, and a test set</td><td>slide 8 (79 questions)</td></tr>
+      <tr><td>II Prompting</td><td>try one big prompt in 3+ ways and explain how it fails</td><td>slide 6</td></tr>
+      <tr><td>III RAG</td><td>find evidence in documents and cite it, and measure the search</td><td>slides 3 and 7</td></tr>
+      <tr><td>IV Agents</td><td>several steps with tools, memory and error handling</td><td>slides 3 and 5</td></tr>
+      <tr><td>V Eval</td><td>measure accuracy, speed, cost, failures; trace requests</td><td>slides 8 and 9</td></tr>
+      <tr><td>VI Ship</td><td>a real app online, safe and private</td><td>slides 3, 4, 5</td></tr>
     </table>
     <p><b>Human in the loop (HITL)</b>: people make the important decisions. The bot only informs: it says “may be eligible” and sends you to the official site or a CSC (Common Service Centre) to apply. Every scheme's rules are marked <code>needs_review</code> until a person checks them against the official guideline.</p>
   </div>
 </section>
 
-<!-- ============================================================ 13 -->
-<section class="slide" id="s13">
-  <h2><span class="n">13</span>Close</h2>
+<!-- ============================================================ 11 -->
+<section class="slide" id="s11">
+  <h2><span class="n">11</span>Close</h2>
   <div class="meta"><span class="who">Speaker A</span><span>10 s</span><span>2 clicks</span></div>
   <div class="lbl say">Say</div>
   <div class="click"><div class="k">start</div><div class="t">Remember Ramesh?</div></div>

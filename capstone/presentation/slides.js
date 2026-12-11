@@ -128,27 +128,25 @@
   FX['s-results'] = {
     init() {
       const W = 1000, H = 620, L = 80, R = 40, T = 40, B = 110, y0 = 70, y1 = 95;
-      const X = i => L + 40 + i * ((W - L - R - 80) / 3), Y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
-      const P = [[0, 82, 'First full run'], [1, 90, 'Eval-driven fixes'], [2, 85, 'Forced all 17 JSON fields'], [3, 91, 'Final']];
+      const X = i => L + 60 + i * ((W - L - R - 120) / 2), Y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+      const P = [[0, 82, 'First full run'], [1, 90, 'Eval-driven fixes'], [2, 91, 'Final']];
       let s = `<svg viewBox="0 0 ${W} ${H}">`;
       [70, 75, 80, 85, 90, 95].forEach(v => { s += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axl" x="${L - 14}" y="${Y(v) + 5}" text-anchor="end">${v}%</text>`; });
       s += `<line class="base" x1="${L}" x2="${W - R}" y1="${Y(76)}" y2="${Y(76)}"/><text class="bl" x="${W - R}" y="${Y(76) + 26}" text-anchor="end">best single prompt, no agents · 76%</text>`;
-      const main = `M${X(0)} ${Y(82)} L${X(1)} ${Y(90)} L${X(3)} ${Y(91)}`;
-      s += `<path class="line" id="run-line" d="${main}"/><path class="bad" id="run-bad" d="M${X(1)} ${Y(90)} L${X(2)} ${Y(85)}"/>`;
+      const main = `M${X(0)} ${Y(82)} L${X(1)} ${Y(90)} L${X(2)} ${Y(91)}`;
+      s += `<path class="line" id="run-line" d="${main}"/>`;
       P.forEach(([i, v, l], k) => {
-        const bad = i === 2;
-        s += `<g class="rp" style="opacity:0;transition:opacity .5s ${0.4 + k * 0.45}s"><circle class="pt ${bad ? 'badp' : ''}" cx="${X(i)}" cy="${Y(v)}" r="${i === 3 ? 11 : 8}"/>
-          <text class="pl ${bad ? 'badl' : ''}" x="${X(i)}" y="${Y(v) - 22}" text-anchor="middle">${v}%${bad ? ' ✕' : ''}</text>
-          <text class="pn" x="${X(i)}" y="${H - B + 40}" text-anchor="middle">${l}</text>${bad ? `<text class="pn" x="${X(i)}" y="${H - B + 64}" text-anchor="middle" style="fill:var(--red)">made it worse, undone</text>` : ''}</g>`;
+        s += `<g class="rp" style="opacity:0;transition:opacity .5s ${0.4 + k * 0.5}s"><circle class="pt" cx="${X(i)}" cy="${Y(v)}" r="${i === 2 ? 11 : 8}"/>
+          <text class="pl" x="${X(i)}" y="${Y(v) - 22}" text-anchor="middle">${v}%</text>
+          <text class="pn" x="${X(i)}" y="${H - B + 40}" text-anchor="middle">${l}</text></g>`;
       });
       $('#runs').innerHTML = s + '</svg>';
     },
     enter() {
-      const line = $('#run-line'), bad = $('#run-bad');
-      [line, bad].forEach((p, k) => { const L = p.getTotalLength(); p.style.transition = 'none'; p.style.strokeDasharray = k ? '8 7' : L; p.style.strokeDashoffset = k ? 0 : L; p.style.opacity = k ? 0 : 1; });
+      const line = $('#run-line'), L = line.getTotalLength();
+      line.style.transition = 'none'; line.style.strokeDasharray = L; line.style.strokeDashoffset = L;
       void line.getBoundingClientRect();
       line.style.transition = 'stroke-dashoffset 1.8s ease .3s'; line.style.strokeDashoffset = 0;
-      bad.style.transition = 'opacity .5s ease 1.3s'; bad.style.opacity = 1;
       $$('#runs .rp').forEach(g => { g.style.opacity = 0; void g.getBoundingClientRect(); g.style.opacity = 1; });
     },
   };

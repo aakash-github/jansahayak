@@ -4,9 +4,10 @@ HTML slides that hold the real app and an X-ray of what happens inside each requ
 
 | File | What it is | Length |
 |---|---|---|
-| `index_v2.html` | **v2, the short deck (recommended):** 13 slides, no backup slides | about 9 min 20 s |
+| `index_v2.html` | **v2, the short deck (recommended):** 11 slides, no backup slides | about 8 min 20 s |
 | `index.html` | v1, the full deck: 20 slides | about 10 min 20 s (9 min 30 s in short mode) |
 | `index_script.html` | **the speaker script for v2:** for every slide and every click, what is on screen, what to say, and the idea behind it in simple words, with real snippets | read before the demo |
+| `SCRIPT.md` | **the same script as plain markdown, easy to read on GitHub on a phone:** every slide, what to say, what you must know, and an explainer of every core idea at the end | rehearse with it |
 | `index_help.html` | our internal guide: every part of the project in short, numbers to remember, likely questions | read before the demo |
 
 Both decks share the same demo and the same engine. The difference is only how much comes after the demo.
@@ -38,9 +39,7 @@ The deck scales to any screen size. It is designed for 16:9. GitHub's website on
 
 You can also open a link with `#slide.step` at the end, e.g. `index_v2.html#3.8`.
 
-## Run of show, v2 (about 9 min 20 s)
-
-The full script, click by click, is in `index_script.html`.
+## Run of show, v2 (about 8 min 20 s)
 
 | # | Slide | Time | Speaker |
 |---|---|---|---|
@@ -48,17 +47,15 @@ The full script, click by click, is in `index_script.html`.
 | 2 | JanSahayak | 0:20 | A |
 | 3 | Inside one request: the app + X-ray, 15 steps | 2:30 | B |
 | 4 | Four hard messages: Hindi, Aadhaar, injection, off-topic | 0:50 | B |
-| 5 | **The graded question:** how do you get reliable answers from a small 8B model? | 0:35 | C |
-| 6 | Where those 7 steps run (architecture) | 0:25 | C |
-| 7 | Could one big prompt do the whole job? (prompting + how the 8B broke) | 0:40 | C |
-| 8 | Getting clean facts out of a small model (JSON: tried vs shipped). First to skip if short on time | 0:35 | C |
-| 9 | How search found the proof for “55% subsidy [S3]” (RAG: one real chunk, the three searches, why each choice) | 1:00 | D |
-| 10 | 79 gold questions, every change measured (evaluation + results) | 0:40 | D |
-| 11 | Tracing in LangSmith: one request, step by step | 0:30 | D |
-| 12 | Everything the Track B brief asked, and the evidence | 0:25 | A |
-| 13 | Close | 0:10 | A |
+| 5 | **The graded question:** reliable answers from a small 8B model (the rule, where the 7 steps run, the proof) | 0:45 | C |
+| 6 | Could one big prompt do the whole job? (prompting + how the 8B broke) | 0:40 | C |
+| 7 | How we find the evidence: rules, chunks, keywords, meaning, reranker | 0:50 | D |
+| 8 | 79 gold questions, every change measured (evaluation + results) | 0:40 | D |
+| 9 | Tracing in LangSmith: one request, step by step | 0:30 | D |
+| 10 | Everything the Track B brief asked, and the evidence | 0:25 | A |
+| 11 | Close | 0:10 | A |
 
-v2 has no backup slides. For questions, use the Q&A in `index_help.html`, or open `index.html`, which still has them.
+v2 has no backup slides. For questions, use the Q&A in `index_help.html`, or open `index.html`, which still has them. The click-by-click script for these 11 slides is in `index_script.html`.
 
 ## Run of show, v1 (about 10 min 20 s)
 
