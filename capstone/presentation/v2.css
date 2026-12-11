@@ -1,0 +1,36 @@
+/* Slides that exist only in the short deck (index_v2.html): the merged lesson, knowledge and evaluation slides. */
+
+/* ---------- one prompt vs our system ---------- */
+.p2 { display: grid; grid-template-columns: 560px 1fr; gap: 60px; margin-top: 34px; }
+.p2-l { display: flex; flex-direction: column; gap: 12px; }
+.p2-h { font-size: 21px; color: var(--muted); line-height: 1.45; margin-bottom: 4px; }
+.p2-b { padding: 12px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--red); }
+.p2-b b { display: block; font-size: 22px; } .p2-b span { display: block; font-size: 18px; color: var(--muted); margin-top: 2px; }
+.p2-b em { display: block; font-style: normal; font-size: 18px; color: var(--code-ink); margin-top: 4px; }
+#s-prompt .pchart { height: 640px; }
+
+/* ---------- knowledge: from PDFs to evidence ---------- */
+.rg-band { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+.rg-band span { font: 700 14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 2px solid var(--line2); }
+.rg-band span + span { color: var(--code-ink); border-bottom-color: var(--code); }
+.rg-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px; margin-top: 18px; }
+.rg-s { position: relative; padding: 18px 18px 20px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line2); }
+.rg-s.code { border-top-color: var(--code); } .rg-s.best { border-top-color: var(--saffron); background: linear-gradient(var(--saffron-bg), var(--saffron-bg)), var(--panel); }
+.rg-s + .rg-s::before { content: '→'; position: absolute; left: -24px; top: 30px; color: var(--dim); font-size: 22px; }
+.rg-s .v { font-size: 52px; line-height: 1.05; color: var(--text); } .rg-s.best .v { color: var(--saffron2); }
+.rg-s .l { font-size: 18px; color: var(--muted); line-height: 1.4; margin-top: 8px; }
+.slide.active .rg-s { animation: rise .6s var(--ease) both; animation-delay: calc(var(--k) * 170ms); }
+.rg-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 56px; }
+.rg-proof .sm-p .v { font-size: 48px; }
+
+/* ---------- evaluation: the gold set + every run ---------- */
+.ev2-set { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+.ev2-set .chip { font-size: 19px; padding: 7px 15px; }
+.ev2-g { flex-basis: 100%; font-size: 21px; color: var(--muted); margin-top: 6px; }
+.ev2 { display: grid; grid-template-columns: 860px 1fr; gap: 50px; margin-top: 18px; }
+#s-results .ev2 .runs { height: 540px; }
+#s-results .ev2 .runs svg { width: 860px; height: 533px; }
+
+/* ---------- the brief table, now a main slide: a little larger ---------- */
+#s-a1:not(.appendix) .tbl { font-size: 22px; margin-top: 36px; } #s-a1:not(.appendix) .tbl td { padding: 17px 14px; }
+.rg-s .v { font-size: 58px; } .rg-s .l { font-size: 19px; }
